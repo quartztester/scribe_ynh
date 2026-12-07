@@ -73,7 +73,7 @@ ram.runtime = "128M"
     autoupdate.strategy = "latest_github_release"
     autoupdate.upstream = "https://github.com/crystal-lang/crystal"
 
-    [resources.sources.crystal.upstream_release_asset]
+    [resources.sources.crystal.autoupdate.asset]
     amd64 = "linux-x86_64\\.tar\\.gz$"
     arm64 = "linux-aarch64\\.tar\\.gz$"
 

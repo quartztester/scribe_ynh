@@ -19,7 +19,7 @@ scribe_build() {
     # so the no-lockfile build uses --without-development instead.
     rm -f "$install_dir/shard.lock"
 
-    ynh_exec_as_app env HOME="$install_dir" SKIP_LUCKY_TASK_PRECOMPILATION=1 bash -c "cd '$install_dir' && export PATH='/opt/yunohost/$app/bin:\$PATH' && shards install --without-development && crystal build --release src/start_server.cr -o start_server"
+    ynh_exec_as_app env HOME="$install_dir" SKIP_LUCKY_TASK_PRECOMPILATION=1 bash -c "cd '$install_dir' && export PATH=\"/opt/yunohost/$app/bin:\$PATH\" && shards install --without-development && crystal build --release src/start_server.cr -o start_server"
 
     # Build inputs are not needed at runtime
     rm -rf "$install_dir/node_modules" "$install_dir/lib" "$install_dir/.shards"

@@ -23,8 +23,8 @@ architectures = ["amd64", "arm64"]
 multi_instance = true
 ldap = "not_relevant"
 sso = "not_relevant"
-disk = "100M"
-ram.build = "1G"
+disk = "300M"
+ram.build = "2G"
 ram.runtime = "128M"
 
 [install]
@@ -87,4 +87,4 @@ ram.runtime = "128M"
     [resources.ports]
 
     [resources.apt]
-    packages = "build-essential, curl, git, libatomic1, libgc-dev, libgmp-dev, libpcre3-dev, libssl-dev, libxml2-dev, libyaml-dev, nodejs, npm, pkg-config, xz-utils, zlib1g-dev"
+    packages = "build-essential, curl, git, libatomic1, libgc-dev, libgmp-dev, libpcre2-dev, libssl-dev, libxml2-dev, libyaml-dev, nodejs, npm, pkg-config, xz-utils, zlib1g-dev"

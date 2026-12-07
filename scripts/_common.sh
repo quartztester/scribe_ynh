@@ -12,7 +12,14 @@ scribe_build() {
 
     ynh_print_info "Compiling Scribe with the Crystal compiler (this takes a while)..."
 
-    ynh_exec_as_app env HOME="$install_dir" SKIP_LUCKY_TASK_PRECOMPILATION=1 bash -c "cd '$install_dir' && export PATH='/opt/yunohost/$app/bin:\$PATH' && shards install --production && crystal build --release src/start_server.cr -o start_server"
+    # Upstream shard.lock pins every dep with git: URLs, forcing shards to
+    # VCS-clone each shard; drop it so shards resolves tarballs from the
+    # github: entries in shard.yml (same ~> constraints, no git dependency).
+    # Note: shards --production implies --frozen which requires a lockfile,
+    # so the no-lockfile build uses --without-development instead.
+    rm -f "$install_dir/shard.lock"
+
+    ynh_exec_as_app env HOME="$install_dir" SKIP_LUCKY_TASK_PRECOMPILATION=1 bash -c "cd '$install_dir' && export PATH='/opt/yunohost/$app/bin:\$PATH' && shards install --without-development && crystal build --release src/start_server.cr -o start_server"
 
     # Build inputs are not needed at runtime
     rm -rf "$install_dir/node_modules" "$install_dir/lib" "$install_dir/.shards"

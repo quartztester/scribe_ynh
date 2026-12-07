@@ -1,0 +1,90 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "scribe"
+name = "Scribe"
+description.en = "Fast, privacy-friendly, distraction-free front-end for Medium articles"
+description.fr = "Front-end léger et respectueux de la vie privée pour lire les articles Medium sans pistage"
+
+version = "2026.5.8~ynh1"
+
+maintainers = ["quartztester"]
+
+[upstream]
+license = "AGPL-3.0-or-later"
+website = "https://scribe.rip"
+code = "https://git.sr.ht/~edwardloveall/scribe"
+
+[integration]
+yunohost = ">= 12.1.17"
+helpers_version = "2.1"
+architectures = ["amd64", "arm64"]
+multi_instance = true
+ldap = "not_relevant"
+sso = "not_relevant"
+disk = "100M"
+ram.build = "1G"
+ram.runtime = "128M"
+
+[install]
+    [install.domain]
+    type = "domain"
+
+    [install.path]
+    type = "path"
+    default = "/"
+    help.en = "Scribe cannot run under a subfolder, install it at the root of a dedicated (sub)domain."
+    help.fr = "Scribe ne peut pas tourner dans un sous-dossier, installez-le à la racine d'un (sous-)domaine dédié."
+
+    [install.init_main_permission]
+    type = "group"
+    default = "visitors"
+
+    [install.github_username]
+    ask.en = "GitHub username for the gist proxy (optional)"
+    ask.fr = "Utilisateur GitHub pour le proxy de gists (optionnel)"
+    help.en = "Without GitHub API credentials, proxied gists are rate-limited to 60 requests/hour."
+    help.fr = "Sans identifiants API GitHub, les gists proxyfiés sont limités à 60 requêtes/heure."
+    type = "string"
+    default = ""
+    optional = true
+
+    [install.github_token]
+    ask.en = "GitHub personal access token with gist scope (optional)"
+    ask.fr = "Jeton personnel d'accès GitHub avec le scope gist (optionnel)"
+    type = "string"
+    default = ""
+    optional = true
+
+[resources]
+    [resources.sources]
+
+    [resources.sources.main]
+    url = "https://git.sr.ht/~edwardloveall/scribe/archive/99659d96a13475982571147efa0ada490839039a.tar.gz"
+    sha256 = "9578c4dd5dd00e61a35b0902c1ee8e6365650c22855d8164d4b4ec575ce8dd9c"
+    # Upstream has no release tags since 2021, pinned to a master commit
+
+    [resources.sources.crystal]
+    amd64.url = "https://github.com/crystal-lang/crystal/releases/download/1.22.3/crystal-1.22.3-1-linux-x86_64.tar.gz"
+    amd64.sha256 = "a4dafcc638cb4581c77d711180f1116a9f41b420c071b7fc61cdc35381546ab5"
+    arm64.url = "https://github.com/crystal-lang/crystal/releases/download/1.22.3/crystal-1.22.3-1-linux-aarch64.tar.gz"
+    arm64.sha256 = "02910ae35115126646d69f8cdfc74032593435979d686bd3cdc906db8fe90766"
+    autoupdate.strategy = "latest_github_release"
+    autoupdate.upstream = "https://github.com/crystal-lang/crystal"
+
+    [resources.sources.crystal.upstream_release_asset]
+    amd64 = "linux-x86_64\\.tar\\.gz$"
+    arm64 = "linux-aarch64\\.tar\\.gz$"
+
+    [resources.system_user]
+
+    [resources.install_dir]
+
+    [resources.permissions]
+    main.url = "/"
+
+    [resources.ports]
+
+    [resources.apt]
+    packages = "build-essential, curl, git, libatomic1, libgc-dev, libgmp-dev, libpcre3-dev, libssl-dev, libxml2-dev, libyaml-dev, nodejs, npm, pkg-config, xz-utils, zlib1g-dev"

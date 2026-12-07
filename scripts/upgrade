@@ -1,0 +1,70 @@
+#!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+#=================================================
+# STOP SYSTEMD SERVICE
+#=================================================
+ynh_script_progression "Stopping $app's systemd service..."
+
+ynh_systemctl --service="$app" --action="stop" --progression="Stopping Scribe..."
+
+#=================================================
+# ENSURING DOWNWARD COMPATIBILITY
+#=================================================
+ynh_script_progression "Ensuring downward compatibility..."
+
+ynh_app_setting_set_default --key=secret_key_base --value="$(ynh_string_random --length=64)"
+
+#=================================================
+# UPGRADE SOURCE
+#=================================================
+ynh_script_progression "Upgrading source files..."
+
+ynh_setup_source --dest_dir="$install_dir" --full_replace --keep=".npm .cache"
+
+mkdir -p "/opt/yunohost/$app"
+ynh_setup_source --source_id=crystal --dest_dir="/opt/yunohost/$app"
+chown -R "$app:$app" "/opt/yunohost/$app"
+
+#=================================================
+# REBUILD THE APP
+#=================================================
+scribe_build
+
+#=================================================
+# APP CONFIGURATION
+#=================================================
+ynh_script_progression "Updating $app's configuration files..."
+
+ynh_config_add --template="env" --destination="$install_dir/.env"
+chmod 640 "$install_dir/.env"
+chown "root:$app" "$install_dir/.env"
+
+#=================================================
+# SYSTEM CONFIGURATION
+#=================================================
+ynh_script_progression "Upgrading system configurations related to $app..."
+
+ynh_config_add_nginx
+ynh_config_add_systemd
+yunohost service add "$app" --description="Scribe, an alternative Medium frontend" --log="/var/log/$app/$app.log"
+ynh_config_add_logrotate
+
+#=================================================
+# START SYSTEMD SERVICE
+#=================================================
+ynh_script_progression "Starting $app's systemd service..."
+
+ynh_systemctl --service="$app" --action="start" --progression="The Scribe server is starting..."
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+
+ynh_script_progression "Upgrade of $app completed"

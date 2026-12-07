@@ -1,0 +1,46 @@
+#!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+# Keep this path for calling _common.sh inside the execution's context of backup and restore scripts
+source ../settings/scripts/_common.sh
+source /usr/share/yunohost/helpers
+
+#=================================================
+# RESTORE THE APP MAIN DIR
+#=================================================
+ynh_script_progression "Restoring the app main directory..."
+
+ynh_restore "$install_dir"
+chown -R "$app:www-data" "$install_dir"
+chown "root:$app" "$install_dir/.env"
+chmod 640 "$install_dir/.env"
+
+#=================================================
+# RESTORE SYSTEM CONF
+#=================================================
+ynh_script_progression "Restoring system configs related to $app..."
+
+ynh_restore "/etc/nginx/conf.d/$domain.d/$app.conf"
+ynh_restore "/etc/systemd/system/$app.service"
+systemctl enable "$app.service" --quiet
+yunohost service add "$app" --description="Scribe, an alternative Medium frontend" --log="/var/log/$app/$app.log"
+ynh_restore "/etc/logrotate.d/$app"
+ynh_restore "/var/log/$app/"
+
+#=================================================
+# START SYSTEMD SERVICE
+#=================================================
+ynh_script_progression "Starting $app's systemd service..."
+
+ynh_systemctl --service="$app" --action="start" --progression="The Scribe server is starting..."
+
+ynh_systemctl --service=nginx --action=reload
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+
+ynh_script_progression "Restoration of $app completed"

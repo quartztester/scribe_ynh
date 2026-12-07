@@ -1,0 +1,26 @@
+#:schema https://github.com/YunoHost/apps/raw/main/schemas/config_panel.v1.schema.json
+
+version = "1.0"
+
+[main]
+services = ["__APP__"]
+
+    [main.gist_proxy]
+    name.en = "GitHub gist proxy"
+    name.fr = "Proxy de gists GitHub"
+
+        [main.gist_proxy.github_username]
+        ask.en = "GitHub username"
+        ask.fr = "Utilisateur GitHub"
+        help.en = "Gist proxying is rate-limited to 60 requests/hour without these credentials."
+        help.fr = "Sans ces identifiants, le proxy de gists est limité à 60 requêtes/heure."
+        type = "string"
+        optional = true
+        bind = "GITHUB_USERNAME:__INSTALL_DIR__/.env"
+
+        [main.gist_proxy.github_token]
+        ask.en = "GitHub personal access token (gist scope)"
+        ask.fr = "Jeton d'accès personnel GitHub (scope gist)"
+        type = "string"
+        optional = true
+        bind = "GITHUB_PERSONAL_ACCESS_TOKEN:__INSTALL_DIR__/.env"

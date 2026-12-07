@@ -9,15 +9,19 @@ description.fr = "Front-end léger et respectueux de la vie privée pour lire le
 
 version = "2026.5.8~ynh1"
 
-maintainers = ["quartztester"]
+maintainers = ["edwardloveall"]
+
+category = "social"
 
 [upstream]
 license = "AGPL-3.0-or-later"
 website = "https://scribe.rip"
 code = "https://git.sr.ht/~edwardloveall/scribe"
+admin = "quartztester"
 
 [integration]
 yunohost = ">= 12.1.17"
+state = "working"
 helpers_version = "2.1"
 architectures = ["amd64", "arm64"]
 multi_instance = true
